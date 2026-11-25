@@ -1,0 +1,21 @@
+Test images evaluated: 250
+Best epoch: 9 (val acc 0.9257)
+Accuracy: 0.7120
+Macro F1: 0.6861
+
+                  precision    recall  f1-score   support
+
+    glioma_tumor     0.9231    0.2857    0.4364        84
+meningioma_tumor     0.7123    0.9204    0.8031       113
+        no_tumor     0.3778    1.0000    0.5484        17
+ pituitary_tumor     1.0000    0.9167    0.9565        36
+
+        accuracy                         0.7120       250
+       macro avg     0.7533    0.7807    0.6861       250
+    weighted avg     0.8018    0.7120    0.6846       250
+
+Confusion matrix (rows = true, cols = predicted, order ['glioma_tumor', 'meningioma_tumor', 'no_tumor', 'pituitary_tumor']):
+[[ 24  39  21   0]
+ [  2 104   7   0]
+ [  0   0  17   0]
+ [  0   3   0  33]]

@@ -1,0 +1,6 @@
+case,description,test_index,file,true_class,pred_class,pred_prob,target,target_index,target_logit,target_prob,lrp_sum,lrp_conservation,lrp_pos_in_head,gradcam_in_head,top10_iou
+A,Correctly classified glioma,53,testing\glioma_tumor\image(61).jpg,glioma_tumor,glioma_tumor,1.0000,glioma_tumor,0,11.9330,1.0000,2.5929,0.2173,0.9401,0.7746,0.3252
+B,Glioma missed - predicted no tumour,29,testing\glioma_tumor\image(37).jpg,glioma_tumor,no_tumor,1.0000,no_tumor,2,11.4159,1.0000,1.1959,0.1048,0.7532,0.6368,0.0000
+B,Glioma missed - predicted no tumour,29,testing\glioma_tumor\image(37).jpg,glioma_tumor,no_tumor,1.0000,glioma_tumor,0,-4.9982,0.0000,-0.4700,0.0940,0.9826,0.9999,0.4703
+C,Correctly classified pituitary tumour,216,testing\pituitary_tumor\image(11).jpg,pituitary_tumor,pituitary_tumor,1.0000,pituitary_tumor,3,17.2037,1.0000,2.2718,0.1321,0.7896,0.9238,0.1574
+D,Correctly classified no tumour,197,testing\no_tumor\image(1).jpg,no_tumor,no_tumor,1.0000,no_tumor,2,15.7703,1.0000,1.8882,0.1197,0.7185,0.3879,0.0000

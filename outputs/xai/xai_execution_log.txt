@@ -1,0 +1,32 @@
+Device: cuda:0 | LRP rules: zB (layer 0), LRP-gamma=0.25 (layers 1-16), LRP-epsilon=0.25xRMS (17-30), LRP-0 (31-38)
+Grad-CAM layer: vgg16.features[29] (ReLU after conv5_3, 512 x 14 x 14)
+
+Case A (Correctly classified glioma) | test #53 testing\glioma_tumor\image(61).jpg
+  true=glioma_tumor pred=glioma_tumor (p=1.0000) | target=glioma_tumor (index 0, logit 11.933, p=1.0000)
+  LRP input relevance tensor (1, 3, 224, 224) -> summed over channels (224, 224); range [-0.001636, 0.009619]; sum 2.5929 (21.7% of target logit)
+  Grad-CAM raw (14, 14) -> upsampled (224, 224); max 0.1108
+  Positive LRP inside head: 94.0% | Grad-CAM inside head: 77.5% | top-10% overlap IoU: 0.325
+
+Case B (Glioma missed - predicted no tumour) | test #29 testing\glioma_tumor\image(37).jpg
+  true=glioma_tumor pred=no_tumor (p=1.0000) | target=no_tumor (index 2, logit 11.416, p=1.0000)
+  LRP input relevance tensor (1, 3, 224, 224) -> summed over channels (224, 224); range [-0.002394, 0.003055]; sum 1.1959 (10.5% of target logit)
+  Grad-CAM raw (14, 14) -> upsampled (224, 224); max 0.09293
+  Positive LRP inside head: 75.3% | Grad-CAM inside head: 63.7% | top-10% overlap IoU: 0.000
+
+Case B (Glioma missed - predicted no tumour) | test #29 testing\glioma_tumor\image(37).jpg
+  true=glioma_tumor pred=no_tumor (p=1.0000) | target=glioma_tumor (index 0, logit -4.998, p=0.0000)
+  LRP input relevance tensor (1, 3, 224, 224) -> summed over channels (224, 224); range [-0.001668, 0.001842]; sum -0.4700 (9.4% of target logit)
+  Grad-CAM raw (14, 14) -> upsampled (224, 224); max 0.05725
+  Positive LRP inside head: 98.3% | Grad-CAM inside head: 100.0% | top-10% overlap IoU: 0.470
+
+Case C (Correctly classified pituitary tumour) | test #216 testing\pituitary_tumor\image(11).jpg
+  true=pituitary_tumor pred=pituitary_tumor (p=1.0000) | target=pituitary_tumor (index 3, logit 17.204, p=1.0000)
+  LRP input relevance tensor (1, 3, 224, 224) -> summed over channels (224, 224); range [-0.0004485, 0.003353]; sum 2.2718 (13.2% of target logit)
+  Grad-CAM raw (14, 14) -> upsampled (224, 224); max 0.1105
+  Positive LRP inside head: 79.0% | Grad-CAM inside head: 92.4% | top-10% overlap IoU: 0.157
+
+Case D (Correctly classified no tumour) | test #197 testing\no_tumor\image(1).jpg
+  true=no_tumor pred=no_tumor (p=1.0000) | target=no_tumor (index 2, logit 15.770, p=1.0000)
+  LRP input relevance tensor (1, 3, 224, 224) -> summed over channels (224, 224); range [-0.0002599, 0.0031]; sum 1.8882 (12.0% of target logit)
+  Grad-CAM raw (14, 14) -> upsampled (224, 224); max 0.102
+  Positive LRP inside head: 71.8% | Grad-CAM inside head: 38.8% | top-10% overlap IoU: 0.000

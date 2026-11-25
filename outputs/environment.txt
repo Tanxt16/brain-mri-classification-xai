@@ -1,0 +1,6 @@
+Python: 3.14.2
+PyTorch: 2.11.0+cu128
+torchvision: 0.26.0+cu128
+scikit-learn: 1.8.0
+OS: Windows-11-10.0.26200-SP0
+Device: NVIDIA GeForce RTX 5060 Ti

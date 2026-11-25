@@ -1,0 +1,23 @@
+# Dataset images (download from the source repository instead)
+data/brain_mri/training/
+data/brain_mri/testing/
+data/brain_mri/Training/
+data/brain_mri/Testing/
+
+# Removed duplicate images (the log removed_log.csv IS kept)
+data/removed_duplicates/training/
+data/removed_duplicates/testing/
+
+# Model checkpoint (~500 MB, above GitHub's 100 MB limit) - recreate with train_model.py
+models/
+*.pt
+*.pth
+
+# Python / editor clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
